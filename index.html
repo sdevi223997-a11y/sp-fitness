@@ -3,21 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SP FITNESS | Pro Gym Admission & Member Record System</title>
+  <title>SP FITNESS ACADEMY & GYM | Official Admission & Receipt Portal</title>
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
-      --bg: #07090e;
-      --card: #101522;
-      --card-light: #171f33;
+      --bg: #06080d;
+      --card: rgba(14, 19, 32, 0.90);
       --gold: #f59e0b;
       --neon: #00f0ff;
       --green: #10b981;
       --purple: #a855f7;
       --red: #ef4444;
       --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: rgba(255, 255, 255, 0.1);
+      --muted: #cbd5e1;
+      --border: rgba(255, 255, 255, 0.14);
     }
 
     * {
@@ -28,18 +27,21 @@
     }
 
     body {
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image: linear-gradient(rgba(6, 8, 13, 0.82), rgba(6, 8, 13, 0.90)), url('bg.png');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
       color: var(--text);
       min-height: 100vh;
-      background-image: radial-gradient(circle at top right, rgba(245, 158, 11, 0.14), transparent 40%),
-                        radial-gradient(circle at bottom left, rgba(0, 240, 255, 0.12), transparent 40%);
     }
 
+    /* Header */
     header {
-      background: rgba(16, 21, 34, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: 16px 5%;
+      background: rgba(10, 14, 24, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 14px 5%;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -53,24 +55,24 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
     }
 
-    .brand-badge {
-      background: linear-gradient(135deg, var(--gold), #d97706);
-      color: #000;
-      font-family: 'Orbitron', sans-serif;
-      font-weight: 800;
-      font-size: 20px;
-      padding: 8px 14px;
-      border-radius: 12px;
-      box-shadow: 0 0 20px rgba(245, 158, 11, 0.45);
+    .brand-logo {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: #fff;
+      padding: 3px;
+      object-fit: contain;
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.5);
     }
 
     .brand h1 {
       font-family: 'Orbitron', sans-serif;
-      font-size: 22px;
-      letter-spacing: 1px;
+      font-size: 21px;
+      letter-spacing: 0.8px;
     }
 
     .brand h1 span {
@@ -83,9 +85,9 @@
     }
 
     .btn-export {
-      background: rgba(16, 185, 129, 0.15);
-      color: var(--green);
-      border: 1px solid rgba(16, 185, 129, 0.4);
+      background: rgba(16, 185, 129, 0.18);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.45);
       padding: 10px 16px;
       border-radius: 10px;
       font-weight: 700;
@@ -100,20 +102,22 @@
     }
 
     .container {
-      max-width: 1340px;
+      max-width: 1360px;
       margin: 0 auto;
       padding: 26px 5%;
     }
 
+    /* Stats */
     .stats {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 14px;
-      margin-bottom: 28px;
+      margin-bottom: 26px;
     }
 
     .stat-card {
       background: var(--card);
+      backdrop-filter: blur(10px);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 18px;
@@ -134,7 +138,6 @@
     .stat-card.cyan::after { background: var(--neon); }
     .stat-card.green::after { background: var(--green); }
     .stat-card.purple::after { background: var(--purple); }
-    .stat-card.red::after { background: var(--red); }
 
     .stat-label {
       color: var(--muted);
@@ -149,6 +152,7 @@
       font-weight: 800;
     }
 
+    /* Main Grid */
     .main-grid {
       display: grid;
       grid-template-columns: 380px 1fr;
@@ -158,42 +162,40 @@
 
     .form-box {
       background: var(--card);
-      border: 1px solid rgba(245, 158, 11, 0.35);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(245, 158, 11, 0.4);
       border-radius: 22px;
       padding: 24px;
-      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
     }
 
     .form-box h2 {
       font-size: 19px;
       margin-bottom: 18px;
       color: var(--gold);
-      display: flex;
-      align-items: center;
-      gap: 8px;
     }
 
     .field {
-      margin-bottom: 14px;
+      margin-bottom: 13px;
     }
 
     .field label {
       display: block;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       color: var(--muted);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
 
     .field input, .field select {
       width: 100%;
-      background: var(--bg);
+      background: rgba(6, 8, 13, 0.85);
       border: 1px solid var(--border);
       color: #fff;
-      padding: 12px 14px;
-      border-radius: 11px;
+      padding: 11px 13px;
+      border-radius: 10px;
       font-size: 14px;
       font-weight: 600;
       outline: none;
@@ -220,16 +222,13 @@
       font-weight: 800;
       cursor: pointer;
       margin-top: 6px;
-      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.3);
-      transition: 0.2s;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.35);
     }
 
-    .btn-submit:hover {
-      transform: translateY(-2px);
-    }
-
+    /* Table Box */
     .records-box {
       background: var(--card);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 22px;
       padding: 24px;
@@ -245,12 +244,8 @@
       margin-bottom: 18px;
     }
 
-    .records-head h2 {
-      font-size: 19px;
-    }
-
     .search-input {
-      background: var(--bg);
+      background: rgba(6, 8, 13, 0.85);
       border: 1px solid var(--border);
       color: #fff;
       padding: 10px 14px;
@@ -260,78 +255,81 @@
       outline: none;
     }
 
-    .search-input:focus {
-      border-color: var(--neon);
-    }
-
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 740px;
+      min-width: 780px;
     }
 
     th {
       text-align: left;
-      font-size: 12px;
+      font-size: 11px;
       color: var(--muted);
       text-transform: uppercase;
-      padding: 12px;
+      padding: 12px 10px;
       border-bottom: 1px solid var(--border);
     }
 
     td {
-      padding: 14px 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-      font-size: 14px;
-    }
-
-    tr:hover td {
-      background: rgba(255, 255, 255, 0.02);
+      padding: 13px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 13.5px;
     }
 
     .pay-badge {
-      padding: 4px 10px;
-      border-radius: 8px;
+      padding: 4px 9px;
+      border-radius: 7px;
       font-size: 11px;
       font-weight: 800;
       display: inline-block;
     }
 
     .pay-cash {
-      background: rgba(245, 158, 11, 0.16);
+      background: rgba(245, 158, 11, 0.18);
       color: var(--gold);
-      border: 1px solid rgba(245, 158, 11, 0.4);
+      border: 1px solid rgba(245, 158, 11, 0.45);
     }
 
     .pay-online {
-      background: rgba(0, 240, 255, 0.16);
+      background: rgba(0, 240, 255, 0.18);
       color: var(--neon);
-      border: 1px solid rgba(0, 240, 255, 0.4);
+      border: 1px solid rgba(0, 240, 255, 0.45);
     }
 
     .status-pill {
-      padding: 4px 10px;
+      padding: 4px 9px;
       border-radius: 99px;
       font-size: 11px;
       font-weight: 800;
-      display: inline-block;
     }
 
     .active-pill {
-      background: rgba(16, 185, 129, 0.16);
-      color: var(--green);
-      border: 1px solid rgba(16, 185, 129, 0.4);
+      background: rgba(16, 185, 129, 0.2);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.45);
     }
 
     .expired-pill {
-      background: rgba(239, 68, 68, 0.16);
-      color: var(--red);
-      border: 1px solid rgba(239, 68, 68, 0.4);
+      background: rgba(239, 68, 68, 0.2);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.45);
     }
 
     .action-btns {
       display: flex;
+      flex-wrap: wrap;
       gap: 6px;
+    }
+
+    .btn-slip {
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      color: #fff;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     .btn-wa {
@@ -340,19 +338,166 @@
       border: none;
       padding: 6px 10px;
       border-radius: 8px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
     }
 
     .btn-del {
-      background: rgba(239, 68, 68, 0.18);
-      color: var(--red);
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      padding: 6px 10px;
+      background: rgba(239, 68, 68, 0.2);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      padding: 6px 9px;
       border-radius: 8px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Official Receipt Modal (Like Invoice Maker) */
+    .receipt-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 3000;
+    }
+
+    .receipt-wrapper {
+      max-width: 480px;
+      width: 100%;
+    }
+
+    .receipt-paper {
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+      border-top: 8px solid #f59e0b;
+      position: relative;
+    }
+
+    .rec-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px dashed #cbd5e1;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+    }
+
+    .rec-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .rec-brand img {
+      width: 58px;
+      height: 58px;
+      object-fit: contain;
+    }
+
+    .rec-brand h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 17px;
+      color: #0f172a;
+    }
+
+    .rec-brand p {
+      font-size: 11px;
+      color: #475569;
+      font-weight: 600;
+    }
+
+    .rec-tag {
+      background: #dcfce7;
+      color: #15803d;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid #86efac;
+    }
+
+    .rec-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+      font-size: 13px;
+    }
+
+    .rec-item span {
+      display: block;
+      font-size: 11px;
+      color: #64748b;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .rec-item strong {
+      font-size: 14px;
+      color: #0f172a;
+    }
+
+    .rec-total-box {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .rec-total-box .amt {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      color: #d97706;
+    }
+
+    .rec-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 14px;
+      font-size: 11px;
+      color: #64748b;
+    }
+
+    .stamp-box {
+      border: 2px solid #1d4ed8;
+      color: #1d4ed8;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 11px;
+      transform: rotate(-4deg);
+      text-align: center;
+    }
+
+    .modal-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr 0.7fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .m-btn {
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 800;
+      font-size: 13px;
       cursor: pointer;
     }
 
@@ -363,10 +508,20 @@
       font-size: 13px;
     }
 
-    @media (max-width: 960px) {
-      .main-grid {
-        grid-template-columns: 1fr;
+    @media print {
+      body * { visibility: hidden; }
+      #receiptPaper, #receiptPaper * { visibility: visible; }
+      #receiptPaper {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none;
       }
+    }
+
+    @media (max-width: 960px) {
+      .main-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -374,10 +529,10 @@
 
   <header>
     <div class="brand">
-      <div class="brand-badge">SP</div>
+      <img src="logo.png" alt="SP Fitness Logo" class="brand-logo" onerror="this.style.display='none'">
       <div>
-        <h1>SP <span>FITNESS</span></h1>
-        <p>Official Gym Admission & Member Record Portal • Ranjangaon, Pune</p>
+        <h1>SP <span>FITNESS ACADEMY & GYM</span></h1>
+        <p>Official Gym Admission, Fee Slip & Record System • Ranjangaon, Pune</p>
       </div>
     </div>
     <button class="btn-export" onclick="exportToCSV()">📥 Download Excel (CSV)</button>
@@ -391,7 +546,7 @@
       </div>
       <div class="stat-card green">
         <div class="stat-label">ACTIVE MEMBERS</div>
-        <div class="stat-val" style="color: var(--green);" id="activeMembers">0</div>
+        <div class="stat-val" style="color: #34d399;" id="activeMembers">0</div>
       </div>
       <div class="stat-card">
         <div class="stat-label">CASH COLLECTION</div>
@@ -403,7 +558,7 @@
       </div>
       <div class="stat-card purple">
         <div class="stat-label">TOTAL FEES COLLECTED</div>
-        <div class="stat-val" style="color: var(--purple);" id="totalFees">₹0</div>
+        <div class="stat-val" style="color: #c084fc;" id="totalFees">₹0</div>
       </div>
     </div>
 
@@ -467,7 +622,7 @@
             </select>
           </div>
 
-          <button type="submit" class="btn-submit">✅ Save Admission Record</button>
+          <button type="submit" class="btn-submit">✅ Save & Generate Slip</button>
         </form>
       </div>
 
@@ -487,7 +642,7 @@
               <th>Payment</th>
               <th>Valid Till</th>
               <th>Status</th>
-              <th>Action</th>
+              <th>Slip & Action</th>
             </tr>
           </thead>
           <tbody id="memberTableBody"></tbody>
@@ -496,12 +651,82 @@
     </div>
   </div>
 
+  <!-- Official Fee Receipt Modal (Invoice Style) -->
+  <div class="receipt-overlay" id="receiptModal" onclick="if(event.target===this) closeReceipt()">
+    <div class="receipt-wrapper">
+      <div class="receipt-paper" id="receiptPaper">
+        <div class="rec-header">
+          <div class="rec-brand">
+            <img src="logo.png" alt="Logo" onerror="this.style.display='none'">
+            <div>
+              <h3>SP FITNESS</h3>
+              <p>ACADEMY & GYM • RANJANGAON, PUNE</p>
+              <p id="recNo" style="color:#d97706; margin-top:2px;">Receipt #SP-1001</p>
+            </div>
+          </div>
+          <div class="rec-tag">PAID SLIP</div>
+        </div>
+
+        <div class="rec-grid">
+          <div class="rec-item">
+            <span>Member Name</span>
+            <strong id="recName">-</strong>
+          </div>
+          <div class="rec-item">
+            <span>Mobile Number</span>
+            <strong id="recPhone">-</strong>
+          </div>
+          <div class="rec-item">
+            <span>Membership Plan</span>
+            <strong id="recPlan">-</strong>
+          </div>
+          <div class="rec-item">
+            <span>Payment Mode</span>
+            <strong id="recPayMode">-</strong>
+          </div>
+          <div class="rec-item">
+            <span>Joining Date</span>
+            <strong id="recStart">-</strong>
+          </div>
+          <div class="rec-item">
+            <span>Valid Till (Expiry)</span>
+            <strong id="recEnd" style="color:#dc2626;">-</strong>
+          </div>
+        </div>
+
+        <div class="rec-total-box">
+          <div>
+            <div style="font-size:12px; color:#64748b; font-weight:700;">TOTAL AMOUNT PAID</div>
+            <div style="font-size:11px; color:#16a34a; font-weight:700;" id="recBatch">-</div>
+          </div>
+          <div class="amt" id="recFee">₹0</div>
+        </div>
+
+        <div class="rec-footer">
+          <div>
+            <strong>Thank you for joining SP FITNESS!</strong><br>
+            Fees once paid are non-refundable.
+          </div>
+          <div class="stamp-box">
+            SP FITNESS<br>AUTHORIZED
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-controls">
+        <button class="m-btn" style="background:#16a34a; color:#fff;" id="modalWaBtn">📲 Send WhatsApp</button>
+        <button class="m-btn" style="background:#f59e0b; color:#000;" onclick="window.print()">🖨️ Print / PDF</button>
+        <button class="m-btn" style="background:#334155; color:#fff;" onclick="closeReceipt()">Close</button>
+      </div>
+    </div>
+  </div>
+
   <footer>
-    <strong>SP FITNESS</strong> • Digital Admission & Front Desk Management System | Powered by <strong>Vivek Kumar</strong>
+    <strong>SP FITNESS ACADEMY & GYM</strong> • Digital Admission & Fee Slip System | Powered by <strong>Vivek Kumar</strong>
   </footer>
 
   <script>
-    const STORAGE_KEY = 'sp_fitness_members_v2';
+    const STORAGE_KEY = 'sp_fitness_members_v3';
 
     function setDefaultDates() {
       const today = new Date().toISOString().split('T')[0];
@@ -532,6 +757,7 @@
       const members = getMembers();
       const newEntry = {
         id: Date.now(),
+        receiptNo: "SP-" + String(1001 + members.length),
         name: document.getElementById('mName').value.trim(),
         phone: document.getElementById('mPhone').value.trim(),
         plan: document.getElementById('mPlan').value,
@@ -546,6 +772,49 @@
       document.getElementById('admissionForm').reset();
       setDefaultDates();
       renderTable();
+      openReceipt(newEntry.id);
+    }
+
+    function openReceipt(id) {
+      const m = getMembers().find(item => item.id === id);
+      if (!m) return;
+      document.getElementById('recNo').innerText = "Receipt #" + (m.receiptNo || "SP-1001");
+      document.getElementById('recName').innerText = m.name;
+      document.getElementById('recPhone').innerText = "+91 " + m.phone;
+      document.getElementById('recPlan').innerText = m.plan + " Month(s)";
+      document.getElementById('recPayMode').innerText = m.payMode || "Cash";
+      document.getElementById('recStart').innerText = m.start;
+      document.getElementById('recEnd').innerText = m.end;
+      document.getElementById('recBatch').innerText = m.batch;
+      document.getElementById('recFee').innerText = "₹" + Number(m.fee).toLocaleString('en-IN');
+
+      document.getElementById('modalWaBtn').onclick = () => sendWhatsAppSlip(m.id);
+      document.getElementById('receiptModal').style.display = 'flex';
+    }
+
+    function closeReceipt() {
+      document.getElementById('receiptModal').style.display = 'none';
+    }
+
+    function sendWhatsAppSlip(id) {
+      const m = getMembers().find(item => item.id === id);
+      if (!m) return;
+      const cleanPhone = String(m.phone).replace(/\D/g, '');
+      const fullPhone = cleanPhone.length === 10 ? '91' + cleanPhone : cleanPhone;
+      const msg =
+        "*SP FITNESS ACADEMY & GYM* 🏋️‍♂️\n" +
+        "*OFFICIAL FEE RECEIPT (" + (m.receiptNo || "SP-1001") + ")*\n" +
+        "----------------------------------\n" +
+        "*Member Name:* " + m.name + "\n" +
+        "*Plan:* " + m.plan + " Month(s)\n" +
+        "*Amount Paid:* ₹" + m.fee + " (" + (m.payMode || "Cash") + ")\n" +
+        "*Joining Date:* " + m.start + "\n" +
+        "*Valid Till:* " + m.end + "\n" +
+        "*Batch:* " + m.batch + "\n" +
+        "----------------------------------\n" +
+        "Thank you for joining SP FITNESS!";
+      const url = "https://whatsapp.com" + fullPhone + "&text=" + encodeURIComponent(msg);
+      window.open(url, "_blank");
     }
 
     function deleteMember(id) {
@@ -553,22 +822,6 @@
       const updated = getMembers().filter(m => m.id !== id);
       saveMembers(updated);
       renderTable();
-    }
-
-    function sendWhatsAppSlip(phone, name, plan, fee, payMode, start, end) {
-      const cleanPhone = String(phone).replace(/\D/g, '');
-      const fullPhone = cleanPhone.length === 10 ? '91' + cleanPhone : cleanPhone;
-      const msg =
-        "Welcome to *SP FITNESS*! 🏋️‍♂️\n\n" +
-        "*Member Name:* " + name + "\n" +
-        "*Plan:* " + plan + " Month(s)\n" +
-        "*Fees Paid:* ₹" + fee + "\n" +
-        "*Payment Mode:* " + payMode + "\n" +
-        "*Joining Date:* " + start + "\n" +
-        "*Valid Till:* " + end + "\n\n" +
-        "Thank you for joining SP FITNESS!";
-      const url = "https://whatsapp.com" + fullPhone + "&text=" + encodeURIComponent(msg);
-      window.open(url, "_blank");
     }
 
     function renderTable() {
@@ -608,13 +861,12 @@
       tbody.innerHTML = filtered.map((m, idx) => {
         const isActive = m.end >= todayStr;
         const mode = m.payMode || 'Cash';
-        const safeName = m.name.replace(/'/g, "\\'");
         return `
           <tr>
             <td><strong>${idx + 1}</strong></td>
             <td>
               <div style="font-weight:700;">${m.name}</div>
-              <div style="font-size:12px; color:var(--muted);">${m.batch}</div>
+              <div style="font-size:11.5px; color:var(--muted);">${m.batch}</div>
             </td>
             <td><strong>${m.phone}</strong></td>
             <td>
@@ -637,8 +889,9 @@
             </td>
             <td>
               <div class="action-btns">
-                <button class="btn-wa" onclick="sendWhatsAppSlip('${m.phone}', '${safeName}', '${m.plan}', '${m.fee}', '${mode}', '${m.start}', '${m.end}')">WhatsApp Slip</button>
-                <button class="btn-del" onclick="deleteMember(${m.id})">Delete</button>
+                <button class="btn-slip" onclick="openReceipt(${m.id})">🧾 View Slip</button>
+                <button class="btn-wa" onclick="sendWhatsAppSlip(${m.id})">WhatsApp</button>
+                <button class="btn-del" onclick="deleteMember(${m.id})">Del</button>
               </div>
             </td>
           </tr>
@@ -648,9 +901,9 @@
 
     function exportToCSV() {
       const members = getMembers();
-      let csv = "Sr No,Member Name,Mobile Number,Plan (Months),Fees Paid,Payment Mode,Joining Date,Expiry Date,Batch\n";
-      members.forEach((m, i) => {
-        csv += `${i + 1},"${m.name}",${m.phone},${m.plan},${m.fee},${m.payMode || 'Cash'},${m.start},${m.end},"${m.batch}"\n`;
+      let csv = "Receipt No,Member Name,Mobile Number,Plan (Months),Fees Paid,Payment Mode,Joining Date,Expiry Date,Batch\n";
+      members.forEach((m) => {
+        csv += `"${m.receiptNo || ''}", "${m.name}",${m.phone},${m.plan},${m.fee},${m.payMode || 'Cash'},${m.start},${m.end},"${m.batch}"\n`;
       });
       const blob = new Blob([csv], { type: 'text/csv' });
       const url = URL.createObjectURL(blob);
