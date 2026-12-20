@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SP FITNESS | Pro Gym Admission & Member Record System</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07090e;
+      --card: #101522;
+      --card-light: #171f33;
+      --gold: #f59e0b;
+      --neon: #00f0ff;
+      --green: #10b981;
+      --red: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      background-image: radial-gradient(circle at top right, rgba(245, 158, 11, 0.14), transparent 40%),
+                        radial-gradient(circle at bottom left, rgba(0, 240, 255, 0.12), transparent 40%);
+    }
+
+    /* Header */
+    header {
+      background: rgba(16, 21, 34, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 5%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--gold), #d97706);
+      color: #000;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(245, 158, 11, 0.45);
+    }
+
+    .brand h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 22px;
+      letter-spacing: 1px;
+    }
+
+    .brand h1 span {
+      color: var(--gold);
+    }
+
+    .brand p {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-export {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--green);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .btn-export:hover {
+      background: var(--green);
+      color: #000;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 26px 5%;
+    }
+
+    /* Stats Cards */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--gold);
+    }
+
+    .stat-card.cyan::after { background: var(--neon); }
+    .stat-card.green::after { background: var(--green); }
+    .stat-card.red::after { background: var(--red); }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .stat-val {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+    }
+
+    /* Layout Grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* Admission Form */
+    .form-box {
+      background: var(--card);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .form-box h2 {
+      font-size: 19px;
+      margin-bottom: 18px;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 12px 14px;
+      border-radius: 11px;
+      font-size: 14px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .field input:focus, .field select:focus {
+      border-color: var(--gold);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: linear-gradient(135deg, var(--gold), #ea580c);
+      color: #000;
+      border: none;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 6px;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.3);
+      transition: 0.2s;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Member Records Table */
+    .records-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      overflow-x: auto;
+    }
+
+    .records-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .records-head h2 {
+      font-size: 19px;
+    }
+
+    .search-input {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      min-width: 240px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--neon);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+    }
+
+    th {
+      text-align: left;
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 14px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 14px;
+    }
+
+    tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .status-pill {
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-block;
+    }
+
+    .active-pill {
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--green);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    .expired-pill {
+      background: rgba(239, 68, 68, 0.16);
+      color: var(--red);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+
+    .action-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-wa {
+      background: #16a34a;
+      color: #fff;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-del {
+      background: rgba(239, 68, 68, 0.18);
+      color: var(--red);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 22px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 960px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="brand-badge">SP</div>
+      <div>
+        <h1>SP <span>FITNESS</span></h1>
+        <p>Official Gym Admission & Member Record Portal • Ranjangaon, Pune</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn-export" onclick="exportToCSV()">📥 Download Excel (CSV)</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Dashboard Stats -->
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-label">TOTAL MEMBERS</div>
+        <div class="stat-val" id="totalMembers">0</div>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-label">ACTIVE MEMBERS</div>
+        <div class="stat-val" style="color: var(--green);" id="activeMembers">0</div>
+      </div>
+      <div class="stat-card red">
+        <div class="stat-label">EXPIRED / RENEWAL DUE</div>
+        <div class="stat-val" style="color: var(--red);" id="expiredMembers">0</div>
+      </div>
+      <div class="stat-card cyan">
+        <div class="stat-label">TOTAL FEES COLLECTED</div>
+        <div class="stat-val" style="color: var(--neon);" id="totalFees">₹0</div>
+      </div>
+    </div>
+
+    <div class="main-grid">
+      <!-- New Admission Form -->
+      <div class="form-box">
+        <h2>🏋️ New Gym Admission</h2>
+        <form id="admissionForm" onsubmit="addMember(event)">
+          <div class="field">
+            <label>Member Full Name *</label>
+            <input type="text" id="mName" placeholder="Enter member name..." required />
+          </div>
+
+          <div class="field">
+            <label>Mobile / WhatsApp Number *</label>
+            <input type="tel" id="mPhone" placeholder="10-digit mobile number..." maxlength="10" pattern="[0-9]{10}" required />
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label>Membership Plan</label>
+              <select id="mPlan" onchange="updateEndDate()">
+                <option value="1">1 Month</option>
+                <option value="3">3 Months</option>
+                <option value="6">6 Months</option>
+                <option value="12">12 Months (1 Year)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label>Fees Paid (₹) *</label>
+              <input type="number" id="mFee" placeholder="e.g. 1500" required />
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label>Joining Date</label>
+              <input type="date" id="mStart" onchange="updateEndDate()" required />
+            </div>
+
+            <div class="field">
+              <label>Expiry Date (Auto)</label>
+              <input type="date" id="mEnd" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Batch Timing / Shift</label>
+            <select id="mBatch">
+              <option value="Morning (6 AM - 11 AM)">Morning (6 AM - 11 AM)</option>
+              <option value="Evening (4 PM - 10 PM)">Evening (4 PM - 10 PM)</option>
+              <option value="All Day Access">All Day Access</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn-submit">✅ Save Admission Record</button>
+        </form>
+      </div>
+
+      <!-- Member Records List -->
+      <div class="records-box">
+        <div class="records-head">
+          <h2>📋 SP FITNESS Member Records</h2>
+          <input type="text" id="searchBox" class="search-input" placeholder="🔍 Search name or mobile number..." onkeyup="renderTable()" />
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Member Name & Batch</th>
+              <th>Mobile Number</th>
+              <th>Plan & Fees</th>
+              <th>Valid Till</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="memberTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <strong>SP FITNESS</strong> • Digital Admission & Front Desk Management System | Powered by <strong>Vivek Kumar</strong>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = 'sp_fitness_members_v1';
+
+    // Initialize today's date
+    function setDefaultDates() {
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('mStart').value = today;
+      updateEndDate();
+    }
+
+    function updateEndDate() {
+      const startVal = document.getElementById('mStart').value;
+      const months = parseInt(document.getElementById('mPlan').value);
+      if (!startVal) return;
+      const d = new Date(startVal);
+      d.setMonth(d.getMonth() + months);
+      document.getElementById('mEnd').value = d.toISOString().split('T')[0];
+    }
+
+    function getMembers() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) return JSON.parse(saved);
+      // Sample initial entry so desk looks active immediately
+      const today = new Date();
+      const nextMonth = new Date();
+      nextMonth.setMonth(nextMonth.getMonth() + 1);
+      return [
+        {
+          id: 101,
+          name: "Rahul Patil (Sample)",
+          phone: "9876543210",
+          plan: "1",
+          fee: 1500,
+          start: today.toISOString().split('T')[0],
+          end: nextMonth.toISOString().split('T')[0],
+          batch: "Morning (6 AM - 11 AM)"
+        }
+      ];
+    }
+
+    function saveMembers(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function addMember(e) {
+      e.preventDefault();
+      const members = getMembers();
+      const newEntry = {
+        id: Date.now(),
+        name: document.getElementById('mName').value.trim(),
+        phone: document.getElementById('mPhone').value.trim(),
+        plan: document.getElementById('mPlan').value,
+        fee: parseFloat(document.getElementById('mFee').value) || 0,
+        start: document.getElementById('mStart').value,
+        end: document.getElementById('mEnd').value,
+        batch: document.getElementById('mBatch').value
+      };
+      members.unshift(newEntry);
+      saveMembers(members);
+      document.getElementById('admissionForm').reset();
+      setDefaultDates();
+      renderTable();
+    }
+
+    function deleteMember(id) {
+      if (!confirm("Kya aap is member ka record delete karna chahte hain?")) return;
+      const updated = getMembers().filter(m => m.id !== id);
+      saveMembers(updated);
+      renderTable();
+    }
+
+    function renderTable() {
+      const members = getMembers();
+      const query = document.getElementById('searchBox').value.toLowerCase();
+      const todayStr = new Date().toISOString().split('T')[0];
+
+      let activeCount = 0;
+      let expiredCount = 0;
+      let totalFeeSum = 0;
+
+      members.forEach(m => {
+        totalFeeSum += Number(m.fee || 0);
+        if (m.end >= todayStr) activeCount++;
+        else expiredCount++;
+      });
+
+      document.getElementById('totalMembers').innerText = members.length;
+      document.getElementById('activeMembers').innerText = activeCount;
+      document.getElementById('expiredMembers').innerText = expiredCount;
+      document.getElementById('totalFees').innerText = '₹' + totalFeeSum.toLocaleString('en-IN');
+
+      const filtered = members.filter(m =>
+        m.name.toLowerCase().includes(query) || m.phone.includes(query)
+      );
+
+      const tbody = document.getElementById('memberTableBody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:var(--muted); padding:24px;">No member records found.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((m, idx) => {
+        const isActive = m.end >= todayStr;
+        const waMsg = `Welcome to *SP FITNESS*!%0A%0A*Name:* ${encodeURIComponent(m.name)}%0A*Plan:* ${m.plan} Month(s)%0A*Fees Paid:* ₹${m.fee}%0A*Valid Till:* ${m.end}%0A%0AThank you for joining SP FITNESS!`;
+        return `
+          <tr>
+            <td><strong>${idx + 1}</strong></td>
+            <td>
+              <div style="font-weight:700;">${m.name}</div>
+              <div style="font-size:12px; color:var(--muted);">${m.batch}</div>
+            </td>
+            <td><strong>${m.phone}</strong></td>
+            <td>
+              <div>${m.plan} Month(s)</div>
+              <div style="color:var(--gold); font-weight:700;">₹${Number(m.fee).toLocaleString('en-IN')}</div>
+            </td>
+            <td>
+              <div>${m.end}</div>
+              <div style="font-size:11px; color:var(--muted);">Joined: ${m.start}</div>
+            </td>
+            <td>
+              <span class="status-pill ${isActive ? 'active-pill' : 'expired-pill'}">
+                ${isActive ? 'ACTIVE' : 'EXPIRED'}
+              </span>
+            </td>
+            <td>
+              <div class="action-btns">
+                <a class="btn-wa" href="https://wa.me{m.phone}?text=${waMsg}" target="_blank">WhatsApp Slip</a>
+                <button class="btn-del" onclick="deleteMember(${m.id})">Delete</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function exportToCSV() {
+      const members = getMembers();
+      let csv = "Sr No,Member Name,Mobile Number,Plan (Months),Fees Paid,Joining Date,Expiry Date,Batch\n";
+      members.forEach((m, i) => {
+        csv += `${i + 1},"${m.name}",${m.phone},${m.plan},${m.fee},${m.start},${m.end},"${m.batch}"\n`;
+      });
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `SP_FITNESS_Admissions_${new Date().toISOString().split('T')[0]}.csv`;
+      a.click();
+    }
+
+    setDefaultDates();
+    renderTable();
+  </script>
+</body>
+</html>
